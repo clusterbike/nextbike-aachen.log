@@ -3,12 +3,19 @@ name: Abruf Nextbike Aachen
 on:
   schedule:
     # alle 30 Minuten starten, jeder Lauf dauert ca. 50 Minuten
-    # -> Läufe überlappen sich, ein verspäteter oder ausgefallener Start wird aufgefangen
+    # Zusätzlich wird der Workflow von außen (cron-job.org) per workflow_dispatch gestartet,
+    # weil der GitHub-Scheduler geplante Starts nicht zuverlässig auslöst.
     - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Es läuft immer nur ein Lauf gleichzeitig. Ein neuer Start wartet, bis der laufende fertig ist.
+# Von mehreren wartenden Läufen bleibt nur der neueste übrig (die anderen erscheinen als "cancelled").
+concurrency:
+  group: nextbike-abruf
+  cancel-in-progress: false
 
 jobs:
   abruf:
