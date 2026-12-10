@@ -1188,6 +1188,20 @@
    },
    "short_name": "56123",
    "station_id": "651211159"
+  },
+  {
+   "is_virtual_station": false,
+   "lat": 51.21847,
+   "lon": 6.801562,
+   "name": "Handelszentrum / Moskauer Straße",
+   "region_id": "1250",
+   "rental_uris": {
+    "android": "https://app.nextbike.net/station?id=664188451",
+    "ios": "https://app.nextbike.net/station?id=664188451",
+    "web": "https://nxtb.it/p/664188451"
+   },
+   "short_name": "55690",
+   "station_id": "664188451"
   }
  ]
 }
